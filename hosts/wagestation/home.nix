@@ -10,6 +10,6 @@
 
   # BetterDisplay settings for M4 14" + external monitor
   home.activation.importBetterDisplaySettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    $DRY_RUN_CMD /usr/bin/defaults import pro.betterdisplay.BetterDisplay "${../../files/betterdisplay/wagestation.plist}"
+    run /usr/bin/defaults import pro.betterdisplay.BetterDisplay "${../../files/betterdisplay/wagestation.plist}"
   '';
 }

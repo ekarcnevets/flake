@@ -1,4 +1,4 @@
-Sync macOS app defaults into `configs/misc-app-defaults.nix`.
+Sync macOS app defaults into `configs/app-defaults.nix`.
 
 The user will provide an app name, bundle ID, or description: "$ARGUMENTS"
 

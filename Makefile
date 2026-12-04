@@ -94,6 +94,7 @@ hostname:
 		sed -i '' "s/networking.hostName = \"$$template\"/networking.hostName = \"$$target\"/" "hosts/$$target/default.nix"; \
 		sed -i '' "s/darwinConfigurations = {/darwinConfigurations = { $$target = mkDarwinSystem { hostname = \"$$target\"; extraHomeModules = [ .\/hosts\/$$target\/home.nix ]; };/" flake.nix; \
 		nix fmt flake.nix; \
+		git add --intent-to-add "hosts/$$target"; \
 		printf '\033[1;34m==> Created configuration for "%s"\033[0m\n' "$$target"; \
 	fi; \
 	if [ "$$target" != "$$current" ]; then \
