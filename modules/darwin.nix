@@ -160,6 +160,7 @@
       "linearmouse"
       "notion"
       "notion-calendar"
+      "rex-app"
       "shottr"
       "slack"
       "spotify"

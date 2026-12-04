@@ -2,6 +2,7 @@
   imports = [
     ../configs/git.nix
     ../configs/ghostty.nix
+    ../configs/rex.nix
     ../configs/zed.nix
     ../configs/aerospace.nix
     ../configs/nvim.nix
