@@ -131,15 +131,12 @@
   homebrew = {
     enable = true;
 
-    # Taps live in extraConfig so they can carry `trusted: true`. Brew 5.x+ requires
-    # explicit trust for third-party taps, and `brew bundle` cleanup resets the trust
-    # store to exactly what the Brewfile declares — so trusting out-of-band (e.g. from an
-    # activation script) gets wiped mid-activation and the cleanup then fails to load them.
-    # nix-darwin's `homebrew.taps` cannot emit the option, hence the verbatim lines.
-    extraConfig = ''
-      tap "nikitabobko/tap", trusted: true
-      tap "hashicorp/tap", trusted: true
-    '';
+    # Trust must be declared in the Brewfile: `brew bundle` cleanup resets the trust
+    # store to exactly what it declares, so trusting out-of-band gets wiped mid-activation.
+    taps = [
+      { name = "nikitabobko/tap"; trusted = true; }
+      { name = "hashicorp/tap"; trusted = true; }
+    ];
 
     brews = [
       "hashicorp/tap/vault"
