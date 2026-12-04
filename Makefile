@@ -2,6 +2,9 @@
 
 HOSTS := $(sort $(notdir $(wildcard hosts/*)))
 
+# Jamf names the work Mac after its serial number and won't let us rename it.
+HOST = $$(h=$$(hostname | cut -d. -f1); case $$h in (NS-Mac-*) echo wagestation;; (*) echo $$h;; esac)
+
 # Default target
 help:
 	@echo "Available targets:"
@@ -40,7 +43,7 @@ homebrew:
 
 # Ensure hostname has a matching configuration
 hostname:
-	@current=$$(hostname | cut -d. -f1); \
+	@current=$(HOST); \
 	if [ -d "hosts/$$current" ]; then \
 		printf '\033[1;34m==> Hostname "%s" has a configuration\033[0m\n' "$$current"; \
 		exit 0; \
@@ -107,11 +110,11 @@ DARWIN_REBUILD = $$(command -v darwin-rebuild || echo /nix/var/nix/profiles/syst
 
 # Build and activate the configuration
 switch:
-	$(DARWIN_REBUILD) switch --flake .#$$(hostname | cut -d. -f1)
+	$(DARWIN_REBUILD) switch --flake .#$(HOST)
 
 # Build without activating
 build:
-	$(DARWIN_REBUILD) build --flake .#$$(hostname | cut -d. -f1)
+	$(DARWIN_REBUILD) build --flake .#$(HOST)
 
 # Update flake inputs
 update:

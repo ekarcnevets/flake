@@ -38,9 +38,7 @@
       # Formatter for 'nix fmt'
       formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixpkgs-fmt;
 
-      darwinConfigurations = rec {
-        # wagestation under its Jamf-managed hostname
-        NS-Mac-SERIAL = wagestation;
+      darwinConfigurations = {
         wagestation = mkDarwinSystem {
           hostname = "wagestation";
           extraHomeModules = [ ./hosts/wagestation/home.nix ];
