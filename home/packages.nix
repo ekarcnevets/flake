@@ -28,7 +28,6 @@
 
     # Development tools
     fzf
-    gum # Charm TUI components (used by defaults-to-nix)
     tree
     btop # Better system monitor than htop
     biome # Fast formatter for JS/TS/JSON/CSS
@@ -57,11 +56,5 @@
     k9s # Terminal UI for Kubernetes
     kubie # Kubernetes context/namespace switcher
     teleport # Teleport shell (tsh) for secure access
-
-    # Zsh plugins
-    zsh-vi-mode
-    zsh-fzf-tab
-    zsh-you-should-use
-    zsh-z # Directory jumping
   ];
 }
