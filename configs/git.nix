@@ -8,6 +8,7 @@
     ignores = [
       ".DS_Store"
       ".direnv/"
+      "**/.claude/settings.local.json"
     ];
 
     settings = {
