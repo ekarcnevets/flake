@@ -135,9 +135,6 @@
 
         # zsh-vi-mode: Initialize when sourced
         ZVM_INIT_MODE=sourcing
-
-        # you-should-use: Show all alias suggestions
-        YSU_MODE=ALL
       '')
 
       (lib.mkOrder 550 ''
