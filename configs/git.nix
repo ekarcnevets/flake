@@ -5,6 +5,11 @@
   programs.git = {
     enable = true;
 
+    ignores = [
+      ".DS_Store"
+      ".direnv/"
+    ];
+
     settings = {
       user = {
         name = "Steven Crake";
@@ -89,7 +94,6 @@
       core = {
         eol = "lf";
         autocrlf = "input";
-        excludesfile = "~/.gitignore";
         pager = "diff-so-fancy | less --tabs=4 -R";
       };
 
