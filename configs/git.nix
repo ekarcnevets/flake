@@ -47,7 +47,6 @@
         gpgsign = true;
       };
 
-
       column.ui = "auto";
       branch.sort = "-committerdate";
       init.defaultBranch = "main";
@@ -111,7 +110,10 @@
       };
 
       "url \"ssh://git@github.com/\"" = {
-        insteadOf = [ "https://github.com/" "git://github.com/" ];
+        insteadOf = [
+          "https://github.com/"
+          "git://github.com/"
+        ];
       };
     };
   };

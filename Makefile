@@ -131,7 +131,7 @@ check:
 
 # Format nix files
 fmt:
-	fd -e nix -X nix fmt --
+	nix fmt
 
 # Set up git hooks
 init:

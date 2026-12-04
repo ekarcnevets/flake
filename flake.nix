@@ -11,9 +11,16 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ nix-darwin, nixpkgs, home-manager, ... }:
+  outputs =
+    inputs@{
+      nix-darwin,
+      nixpkgs,
+      home-manager,
+      ...
+    }:
     let
-      mkHost = hostname:
+      mkHost =
+        hostname:
         nix-darwin.lib.darwinSystem {
           specialArgs = { inherit inputs; };
           modules = [
@@ -24,14 +31,17 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.extraSpecialArgs = { inherit hostname; };
-              home-manager.users.steven.imports = [ ./home ./hosts/${hostname}/home.nix ];
+              home-manager.users.steven.imports = [
+                ./home
+                ./hosts/${hostname}/home.nix
+              ];
             }
           ];
         };
     in
     {
       # Formatter for 'nix fmt'
-      formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixpkgs-fmt;
+      formatter.aarch64-darwin = nixpkgs.legacyPackages.aarch64-darwin.nixfmt-tree;
 
       darwinConfigurations = {
         wagestation = mkHost "wagestation";

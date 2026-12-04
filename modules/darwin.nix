@@ -112,10 +112,18 @@
       # Shottr binds these, so the native captures must release them
       "com.apple.symbolichotkeys" = {
         AppleSymbolicHotKeys = {
-          "28" = { enabled = false; }; # Save picture of screen as a file (⇧⌘3)
-          "29" = { enabled = false; }; # Copy picture of screen to clipboard (⌃⇧⌘3)
-          "30" = { enabled = false; }; # Save picture of selected area as a file (⇧⌘4)
-          "31" = { enabled = false; }; # Copy picture of selected area to clipboard (⌃⇧⌘4)
+          "28" = {
+            enabled = false;
+          }; # Save picture of screen as a file (⇧⌘3)
+          "29" = {
+            enabled = false;
+          }; # Copy picture of screen to clipboard (⌃⇧⌘3)
+          "30" = {
+            enabled = false;
+          }; # Save picture of selected area as a file (⇧⌘4)
+          "31" = {
+            enabled = false;
+          }; # Copy picture of selected area to clipboard (⌃⇧⌘4)
         };
       };
     };
@@ -134,8 +142,14 @@
     # Trust must be declared in the Brewfile: `brew bundle` cleanup resets the trust
     # store to exactly what it declares, so trusting out-of-band gets wiped mid-activation.
     taps = [
-      { name = "nikitabobko/tap"; trusted = true; }
-      { name = "hashicorp/tap"; trusted = true; }
+      {
+        name = "nikitabobko/tap";
+        trusted = true;
+      }
+      {
+        name = "hashicorp/tap";
+        trusted = true;
+      }
     ];
 
     brews = [

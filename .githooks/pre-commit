@@ -4,9 +4,9 @@
 staged_nix=$(git diff --cached --name-only --diff-filter=ACM -- '*.nix')
 [ -z "$staged_nix" ] && exit 0
 
-# Pass --check to nixpkgs-fmt via nix fmt (no files are modified)
+# nixfmt directly rather than `nix fmt`: treefmt has no check-only mode
 # shellcheck disable=SC2086
-if ! nix fmt -- --check $staged_nix 2>/dev/null; then
+if ! nix run --inputs-from . nixpkgs#nixfmt -- --check $staged_nix 2>/dev/null; then
     echo ""
     echo "Nix files need formatting. Run 'make fmt' and re-stage."
     exit 1
