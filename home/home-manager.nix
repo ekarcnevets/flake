@@ -75,7 +75,7 @@
         src = pkgs.fetchFromGitHub {
           owner = "mroth";
           repo = "evalcache";
-          rev = "master";
+          rev = "d6973f8c3ecde3eabd75c17b47e2222e24ab3e87";
           sha256 = "sha256-CN9dnSt9kc5AEkWnbtjyv+DCQZ08Ifmac5wELqve17U=";
         };
       }
