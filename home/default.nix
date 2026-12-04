@@ -1,10 +1,9 @@
 { pkgs, lib, ... }: {
   imports = [
+    ./packages.nix
+    ./github.nix
     ../configs/git.nix
-    ../configs/ghostty.nix
-    ../configs/rex.nix
-    ../configs/zed.nix
-    ../configs/aerospace.nix
+    ../configs/dotfiles.nix
     ../configs/nvim.nix
     ../configs/starship.nix
     ../configs/scripts.nix
@@ -15,6 +14,11 @@
   home.username = "steven";
   home.homeDirectory = "/Users/steven";
   home.stateVersion = "25.11";
+
+  # screencapture silently does nothing if its target directory is missing.
+  home.activation.screenshotsDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    mkdir -p "$HOME/Screenshots"
+  '';
 
   # Fonts
   home.packages = with pkgs; [

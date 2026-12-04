@@ -92,7 +92,7 @@ hostname:
 		printf '\033[1;34m==> Cloning hosts/%s to hosts/%s...\033[0m\n' "$$template" "$$target"; \
 		cp -r "hosts/$$template" "hosts/$$target"; \
 		sed -i '' "s/networking.hostName = \"$$template\"/networking.hostName = \"$$target\"/" "hosts/$$target/default.nix"; \
-		sed -i '' "s/darwinConfigurations = {/darwinConfigurations = { $$target = mkDarwinSystem { hostname = \"$$target\"; extraHomeModules = [ .\/hosts\/$$target\/home.nix ]; };/" flake.nix; \
+		sed -i '' "s/darwinConfigurations = {/darwinConfigurations = { $$target = mkHost \"$$target\";/" flake.nix; \
 		nix fmt flake.nix; \
 		git add --intent-to-add "hosts/$$target"; \
 		printf '\033[1;34m==> Created configuration for "%s"\033[0m\n' "$$target"; \

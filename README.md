@@ -43,7 +43,7 @@ make fmt           # Format nix files
 
 ## Adding Packages
 
-**CLI tools:** Add to `modules/common.nix`
+**CLI tools:** Add to `home/packages.nix`
 
 **GUI apps:** Add to `modules/darwin.nix` under `homebrew.casks`
 
@@ -59,5 +59,5 @@ make fmt           # Format nix files
 
 ## References
 
-- [nix-darwin](https://github.com/LnL7/nix-darwin)
+- [nix-darwin](https://github.com/nix-darwin/nix-darwin)
 - [home-manager](https://nix-community.github.io/home-manager/)
