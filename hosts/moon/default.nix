@@ -6,6 +6,7 @@
       "1password"
       "granola"
       "ngrok"
+      "obsidian"
       "plex"
       "protonvpn"
       "screen-studio"
