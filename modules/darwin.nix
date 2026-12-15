@@ -167,10 +167,6 @@
       "conductor"
       "ghostty"
       "google-chrome"
-      {
-        name = "grok-build-app";
-        greedy = true;
-      }
       "linear"
       "linearmouse"
       "notion"

@@ -306,6 +306,10 @@ run = 'move-node-to-workspace T'
 if.app-id = 'com.conductor.app'
 run = 'move-node-to-workspace Q'
 
+[[on-window-detected]]
+if.app-id = 'com.todesktop.230313mzl4w4u92' # Grok Build (formerly Cursor)
+run = 'move-node-to-workspace Q'
+
 [workspace-to-monitor-force-assignment]
 C = 'built-in' # Chat on macbook screen
 E = 'built-in' # Email on macbook screen
